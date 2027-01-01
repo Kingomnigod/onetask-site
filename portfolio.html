@@ -35,6 +35,7 @@ p+p{margin-top:12px}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn-ghost:hover{background:var(--card);border-color:var(--ink)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.88rem}
 th{font-family:ui-sans-serif,system-ui,sans-serif;text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#f4f2ee}
 td{padding:9px 12px;border-bottom:1px solid var(--line)}
@@ -55,7 +56,15 @@ ul.tight{margin:10px 0 0;padding-left:20px;font-size:.94rem}
 ul.tight li{margin:5px 0}
 footer{padding:34px 0 54px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer a{color:var(--accent)}
-@media(max-width:560px){.offer{grid-template-columns:1fr}.price{order:-1}}
+@media(max-width:560px){
+  .offer{grid-template-columns:1fr}.price{order:-1}
+  header .wrap{flex-wrap:wrap;gap:6px}
+  nav a{margin-left:14px;font-size:.8rem}
+  h1{font-size:1.85rem}
+  table{min-width:420px}
+  blockquote{padding:14px 16px}
+  code{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -93,12 +102,12 @@ footer a{color:var(--accent)}
   <p class="sub">Produced by the pipeline I'd deliver: one row per business, every field taken from that
   business's own website, and a score that says whether the row is worth contacting. Business contact
   details are withheld here on purpose — you'll get the full file, with sources, when we talk.</p>
-  <table>
+  <div class="tablewrap"><table>
     <tr><th>Business</th><th>Phone</th><th>Published email</th><th>Website</th><th>Reachability score (0-5)</th></tr>
     <tr><td>Hôtel (Sherbrooke, QC)</td><td>withheld</td><td>withheld</td><td>withheld</td><td class="s5">5 of 5</td></tr>
     <tr><td>Garage (Sherbrooke, QC)</td><td>withheld</td><td>withheld</td><td>withheld</td><td class="s5">5 of 5</td></tr>
     <tr><td>Restaurant (Magog, QC)</td><td>withheld</td><td>withheld</td><td>withheld</td><td class="s2">2 of 5 · no email published</td></tr>
-  </table>
+  </table></div>
   <p class="sub" style="margin-top:12px">Source in my files: <code>leads/sherbrooke-hotels/leads.csv</code> —
   a real run (9 rows) with the columns
   <code>name, address, phone, email, website, socials, hours, maps_url, score, gap</code>.</p>
@@ -119,7 +128,7 @@ footer a{color:var(--accent)}
 
 <section>
   <h2>4 · The $19 CAD pack — what's inside the file</h2>
-  <table>
+  <div class="tablewrap"><table>
     <tr><th>File</th><th>What it does</th></tr>
     <tr><td>01-form-to-sheets-alert.json</td><td>A form submission lands in a spreadsheet and alerts you</td></tr>
     <tr><td>02-review-request-after-job.json</td><td>A review request goes out two hours after a job</td></tr>
@@ -127,7 +136,7 @@ footer a{color:var(--accent)}
     <tr><td>04-missed-call-textback.json</td><td>A missed call becomes an instant text back</td></tr>
     <tr><td>05-new-lead-smart-reply.json</td><td>A new lead gets a drafted first reply</td></tr>
     <tr><td>PLAYBOOK.md</td><td>Plain-English setup, test scripts, and the three rules that keep it working</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <section>
