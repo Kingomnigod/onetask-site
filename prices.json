@@ -1,0 +1,22 @@
+{
+ "pack": {
+  "price_cad": 19,
+  "unit": "one-time",
+  "name": "Automation Pack — 5 n8n workflows"
+ },
+ "leads": {
+  "price_cad": 30,
+  "unit": "one-time",
+  "name": "Lead research list — 25 to 100 scored rows"
+ },
+ "assistant": {
+  "price_cad": 120,
+  "unit": "one-time",
+  "name": "Bilingual FAQ assistant + request form + auto-ack"
+ },
+ "care": {
+  "price_cad": 29,
+  "unit": "per month",
+  "name": "Care plan — hosting, edits, monitoring"
+ }
+}

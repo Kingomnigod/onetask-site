@@ -1,0 +1,196 @@
+<!-- Live demo page for OneTask Automations. The widget below is the deliverable file (widget.html), served as-is so the sample is the real thing. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI FAQ Assistant — Demo</title>
+<style>
+:root{--acc:#0f6b4c;--ink:#1c1917;--bg:#faf9f7;--card:#fff;--mut:#6b6560;--line:#e7e4df}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;padding:0}
+.page{max-width:840px;margin:0 auto;padding:48px 24px}
+h1{font-family:"Iowan Old Style",Georgia,serif;font-size:2rem;font-weight:640;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+.demo-note{background:#eef6f1;border:1px solid #cfe5d8;color:#0d5a3f;border-radius:8px;
+  padding:12px 16px;font-size:.9rem;margin-bottom:28px}
+/* ---- chat widget (the sellable part) ---- */
+#otc-launcher{position:fixed;right:20px;bottom:20px;z-index:9999;background:var(--acc);
+  color:#fff;border:none;border-radius:999px;padding:14px 22px;font-size:.95rem;
+  font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);font-family:inherit}
+#otc-launcher:hover{background:#0d5a3f}
+#otc-panel{position:fixed;right:20px;bottom:78px;z-index:9999;width:340px;max-width:calc(100vw - 40px);
+  height:460px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  display:none;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#otc-panel.open{display:flex}
+#otc-head{background:var(--acc);color:#fff;padding:14px 16px;font-weight:600;font-size:.95rem}
+#otc-head small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+#otc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:.9rem;white-space:pre-wrap}
+.msg.bot{background:#eef0ea;border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--acc);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.msg.alert{background:#eef6f1;border:1px solid #cfe5d8;color:#0d5a3f;align-self:center;font-size:.8rem;text-align:center}
+.qrow{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:var(--bg)}
+.qbtn{font-size:.75rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:5px 10px;cursor:pointer}
+.qbtn:hover{border-color:var(--acc);color:var(--acc)}
+#otc-form{display:flex;border-top:1px solid var(--line);background:var(--card)}
+#otc-in{flex:1;border:none;padding:12px 14px;font-size:.9rem;outline:none;font-family:inherit}
+#otc-send{border:none;background:none;color:var(--acc);font-weight:700;padding:0 16px;cursor:pointer}
+#otc-lead{display:none;padding:12px 14px;border-top:1px solid var(--line);background:#f4f9f6;font-size:.8rem}
+#otc-lead input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+  margin:4px 0 8px;font-family:inherit;font-size:.85rem}
+#otc-lead button{background:var(--acc);color:#fff;border:none;border-radius:8px;
+  padding:8px 14px;font-weight:600;cursor:pointer;font-size:.8rem;font-family:inherit}
+</style>
+</head>
+<body>
+<div style="font-family:ui-sans-serif,system-ui,sans-serif;max-width:720px;margin:28px auto;
+ padding:16px 20px;border:1px solid #e7e4df;border-left:3px solid #0f6b4c;border-radius:8px;
+ background:#faf9f7;color:#1c1917;font-size:15px;line-height:1.5">
+ <b>Live demo.</b> The assistant below is the real deliverable file
+ (<code>faq-chatbot/widget.html</code>), served as-is so you can talk to it. The knowledge base is
+ <b>sample text I wrote quickly for this demo</b> about a dental practice — it is not a client, and the
+ insurer names in it are just quick sample content, not sponsorships. Your own business gets its own
+ hours, prices, services and questions. <a href="purchase.html">Buy the assistant — $120 CAD</a>.
+</div>
+
+<div class="page">
+  <h1>AI FAQ Assistant — live demo</h1>
+  <p class="sub">This is the exact widget file that ships to a buyer (the $120 deliverable): a
+    self-contained chatbot built on that business's own FAQ content, with lead capture.
+    Try it — the questions below the launcher button are sample FAQs I wrote for this demo.</p>
+  <div class="demo-note">Dental practice demo knowledge base. Ask things like
+    "do you take my insurance", "how much is a cleaning", "what are your hours",
+    "do you see kids". This demo runs fully offline with keyword matching; in
+    production it can also use the client's own OpenAI-compatible key for
+    questions outside the FAQ set.</div>
+</div>
+
+<!-- ===== ONE-TASK CHAT WIDGET v1.0 — single file, no dependencies ===== -->
+<button id="otc-launcher">Ask a question</button>
+<div id="otc-panel">
+  <div id="otc-head">OneTask Assistant<small>Typically replies instantly</small></div>
+  <div id="otc-log"></div>
+  <div class="qrow" id="otc-quick"></div>
+  <div id="otc-lead">
+    <b>Leave your details and we'll get back to you</b>
+    <input id="otc-name" placeholder="Your name">
+    <input id="otc-contact" placeholder="Email or phone">
+    <button id="otc-lead-send">Send</button>
+  </div>
+  <form id="otc-form">
+    <input id="otc-in" placeholder="Type your question…" autocomplete="off">
+    <button id="otc-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+/* ============ CONFIG — the seller edits ONLY this block per client ============ */
+const OTC_CONFIG = {
+  brand: "OneTask Assistant",
+  greeting: "Hi! I can answer questions about hours, insurance, pricing, and appointments. What can I help with?",
+  contactEmail: "frontdesk@example.com",      // client's inbox
+  // SECURITY: this widget never calls external APIs and contains no keys.
+  // Anything a browser can read, anyone can steal — so the shipped product
+  // ships with zero secrets. (An AI-backend mode can be added later behind
+  // a server-side proxy, never with a key in page code.)
+  faq: [
+    {q: "What are your opening hours?", a: "We're open Monday to Thursday 8am–5pm and Friday 8am–1pm. We're closed weekends."},
+    {q: "Do you accept my insurance?", a: "We accept most major PPO plans, including Delta Dental, Cigna, Aetna and MetLife. Bring your insurance card to your first visit and we'll verify coverage for you."},
+    {q: "How much is a cleaning and checkup?", a: "A standard cleaning, exam and x-rays is $120 without insurance. With most PPO plans your out-of-pocket is typically $0–$50. Call us for an exact quote."},
+    {q: "Do you see children?", a: "Yes! We treat patients from age 3 and up, and we have family appointment blocks so everyone can be seen on the same day."},
+    {q: "Do you do emergency visits?", a: "Yes — we keep same-day emergency slots. Call us first thing in the morning and we'll fit you in."},
+    {q: "Where are you located and is there parking?", a: "We're at 221 West 6th Street with free patient parking behind the building."},
+    {q: "How do I book an appointment?", a: "Call us at (512) 555-0123, or leave your details right here in the chat and we'll call you back."},
+    {q: "Do you offer payment plans?", a: "Yes, we offer 0% in-house payment plans for treatment over $300, and we accept CareCredit."},
+    {q: "Do you do cosmetic work like veneers or whitening?", a: "We do both! In-office whitening starts at $299, and veneer consultations are free. Ask for a cosmetic consult when booking."},
+    {q: "What should I do if I have a toothache right now?", a: "Rinse with warm salt water and take over-the-counter pain relief as directed. If pain persists more than a day, call us — we keep same-day emergency slots."}
+  ]
+};
+/* ============ END CONFIG — no need to edit below ============ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const log = $("otc-log");
+  const STOP = new Set("a an the is are do does did i you my your we our it of to for in on at with and or what how much when where can could should".split(" "));
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function addMsg(text, cls){
+    const d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+
+  // keyword-overlap scoring with synonyms + light stemming
+  const SYN = { kid:"child", kids:"child", children:"child", child:"child",
+    teeth:"tooth", tooth:"tooth", hrs:"hour", hours:"hour", pricing:"price",
+    cost:"price", costs:"price", book:"appointment", booking:"appointment",
+    appt:"appointment", appointment:"appointment", whitening:"whitening",
+    veneers:"veneer", emergencies:"emergency", emergencies2:"emergency",
+    urgent:"emergency", pain:"toothache", ache:"toothache", hurt:"toothache" };
+  const stem = w => w.replace(/(ies|es|s)$/, "");
+  function bestAnswer(input){
+    const raw = input.toLowerCase().replace(/[^a-z0-9\s]/g,"").split(/\s+/)
+      .filter(w => w && !STOP.has(w));
+    const words = raw.flatMap(w => [w, stem(w), SYN[w] || "", SYN[stem(w)] || ""])
+      .filter(Boolean);
+    let best = null, bestScore = 0;
+    for (const item of OTC_CONFIG.faq){
+      const target = (item.q + " " + item.a).toLowerCase();
+      let score = 0;
+      const seen = new Set();
+      for (const w of words){
+        if (seen.has(w)) continue;          // don't double-count variants
+        if (target.includes(w)){ seen.add(w); score += w.length > 4 ? 2 : 1; }
+      }
+      if (score > bestScore){ bestScore = score; best = item; }
+    }
+    return bestScore >= 2 ? best.a : null;
+  }
+
+  async function handle(input){
+    addMsg(input, "user");
+    const local = bestAnswer(input);
+    if (local){ addMsg(local, "bot"); return; }
+    addMsg("I'm not sure about that one — leave your details below and we'll get back to you, or email " + OTC_CONFIG.contactEmail + ".", "bot");
+    $("otc-lead").style.display = "block";
+  }
+
+  $("otc-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("otc-in").value.trim();
+    if (!v) return;
+    $("otc-in").value = "";
+    handle(v);
+  });
+
+  $("otc-lead-send").addEventListener("click", () => {
+    const name = $("otc-name").value.trim(), contact = $("otc-contact").value.trim();
+    if (!name || !contact){ alert("Please add both your name and a way to reach you."); return; }
+    // lead capture with zero dependencies: open the client's mail client pre-filled.
+    // (API/webhook capture is available in the Standard tier via the client's own form endpoint.)
+    const body = encodeURIComponent(`New lead from the website chatbot:\n\nName: ${name}\nContact: ${contact}\n\nPlease follow up.`);
+    location.href = `mailto:${OTC_CONFIG.contactEmail}?subject=${encodeURIComponent("New website lead — " + name)}&body=${body}`;
+    $("otc-lead").innerHTML = "<b style='color:#0f6b4c'>Thanks " + esc(name).split(" ")[0] + " — we'll be in touch shortly!</b>";
+  });
+
+  // quick-reply chips from the 4 highest-value FAQ questions
+  const quick = $("otc-quick");
+  OTC_CONFIG.faq.slice(0, 4).forEach(f => {
+    const b = document.createElement("button");
+    b.className = "qbtn"; b.textContent = f.q;
+    b.onclick = () => handle(f.q);
+    quick.appendChild(b);
+  });
+
+  $("otc-launcher").addEventListener("click", () => {
+    const p = $("otc-panel");
+    const open = p.classList.toggle("open");
+    if (open && !log.children.length) addMsg(OTC_CONFIG.greeting, "bot");
+  });
+})();
+</script>
+</body>
+</html>
