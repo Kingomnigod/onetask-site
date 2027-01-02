@@ -18,43 +18,58 @@ h1{font-family:"Iowan Old Style",Georgia,serif;font-size:2rem;font-weight:640;ma
 /* ---- chat widget (the sellable part) ---- */
 #otc-launcher{position:fixed;right:20px;bottom:20px;z-index:9999;background:var(--acc);
   color:#fff;border:none;border-radius:999px;padding:14px 22px;font-size:.95rem;
-  font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);font-family:inherit}
-#otc-launcher:hover{background:#0d5a3f}
-#otc-panel{position:fixed;right:20px;bottom:78px;z-index:9999;width:340px;max-width:calc(100vw - 40px);
-  height:460px;background:var(--card);border:1px solid var(--line);border-radius:14px;
-  display:none;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(15,107,76,.35);
+  font-family:inherit;transition:transform .15s,background .15s}
+#otc-launcher:hover{background:#0d5a3f;transform:translateY(-1px)}
+#otc-panel{position:fixed;right:20px;bottom:82px;z-index:9999;width:min(380px,calc(100vw - 32px));
+  height:min(560px,74vh);background:var(--card);border:1px solid var(--line);border-radius:16px;
+  display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(28,25,23,.2)}
 #otc-panel.open{display:flex}
-#otc-head{background:var(--acc);color:#fff;padding:14px 16px;font-weight:600;font-size:.95rem}
-#otc-head small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+#otc-head{background:var(--acc);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px}
+#otc-head b{font-size:.95rem}
+#otc-head small{display:block;opacity:.85;font-size:.72rem;font-weight:400}
+#otc-langs{margin-left:auto;display:flex;gap:4px}
+#otc-langs button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;
+  border-radius:999px;font-size:.72rem;padding:3px 10px;cursor:pointer;font-weight:600;font-family:inherit}
+#otc-langs button.on{background:#fff;color:#0d5a3f;border-color:#fff}
 #otc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.msg{max-width:82%;padding:10px 13px;border-radius:12px;font-size:.9rem;white-space:pre-wrap}
-.msg.bot{background:#eef0ea;border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
-.msg.user{background:var(--acc);color:#fff;border-top-right-radius:4px;align-self:flex-end}
-.msg.alert{background:#eef6f1;border:1px solid #cfe5d8;color:#0d5a3f;align-self:center;font-size:.8rem;text-align:center}
-.qrow{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:var(--bg)}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:.9rem;white-space:pre-wrap}
+.msg.bot{background:#eef6f1;border:1px solid #cfe5d8;color:#1c1917;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--acc);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.alert{background:#eef6f1;border:1px solid #cfe5d8;color:#0d5a3f;align-self:center;font-size:.78rem;text-align:center}
+.msg.typing{display:flex;gap:5px;padding:13px 15px}
+.msg.typing span{width:7px;height:7px;background:#8db4a3;border-radius:50%;animation:otcblink 1.1s infinite}
+.msg.typing span:nth-child(2){animation-delay:.18s}.msg.typing span:nth-child(3){animation-delay:.36s}
+@keyframes otcblink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.qrow{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px;background:var(--bg)}
 .qbtn{font-size:.75rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:5px 10px;cursor:pointer}
+  border-radius:999px;padding:5px 11px;cursor:pointer;font-family:inherit}
 .qbtn:hover{border-color:var(--acc);color:var(--acc)}
 #otc-form{display:flex;border-top:1px solid var(--line);background:var(--card)}
 #otc-in{flex:1;border:none;padding:12px 14px;font-size:.9rem;outline:none;font-family:inherit}
-#otc-send{border:none;background:none;color:var(--acc);font-weight:700;padding:0 16px;cursor:pointer}
+#otc-send{border:none;background:none;color:var(--acc);font-weight:700;padding:0 16px;cursor:pointer;font-family:inherit}
 #otc-lead{display:none;padding:12px 14px;border-top:1px solid var(--line);background:#f4f9f6;font-size:.8rem}
 #otc-lead input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;
   margin:4px 0 8px;font-family:inherit;font-size:.85rem}
 #otc-lead button{background:var(--acc);color:#fff;border:none;border-radius:8px;
   padding:8px 14px;font-weight:600;cursor:pointer;font-size:.8rem;font-family:inherit}
+@media(prefers-reduced-motion:no-preference){
+  #otc-panel.open{animation:otcin .18s ease-out}
+  @keyframes otcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
 <div style="font-family:ui-sans-serif,system-ui,sans-serif;max-width:720px;margin:28px auto;
- padding:16px 20px;border:1px solid #e7e4df;border-left:3px solid #0f6b4c;border-radius:8px;
+ padding:16px 20px;border:1px solid #e7e4df;border-left:3px solid #0f6b4c;border-radius:12px;
  background:#faf9f7;color:#1c1917;font-size:15px;line-height:1.5">
  <b>Live demo.</b> The assistant below is the real deliverable file
- (<code>faq-chatbot/widget.html</code>), served as-is so you can talk to it. The knowledge base is
- <b>sample text I wrote quickly for this demo</b> about a dental practice — it is not a client, and the
- insurer names in it are just quick sample content, not sponsorships. Your own business gets its own
- hours, prices, services and questions. The request form opens your own email app to our inbox — nothing is stored
- anywhere — so feel free to try it, or write to us directly. <a href="purchase.html">Buy the assistant — $120 CAD</a>.
+ (<code>faq-chatbot/widget.html</code>), served as-is so you can talk to it — in English or in French
+ (the FR button in the chat header). The knowledge base is <b>sample text I wrote quickly for this
+ demo</b> about a dental practice — it is not a client, and the insurer names in it are just quick
+ sample content, not sponsorships. Your own business gets its own hours, prices, services and questions.
+ The request form opens your own email app to our inbox — nothing is stored anywhere — so feel free to
+ try it, or write to us directly. <a href="purchase.html">Buy the assistant — $120 CAD</a>.
 </div>
 
 <div class="page">
@@ -64,19 +79,22 @@ h1{font-family:"Iowan Old Style",Georgia,serif;font-size:2rem;font-weight:640;ma
     Try it — the questions below the launcher button are sample FAQs I wrote for this demo.</p>
   <div class="demo-note">Dental practice demo knowledge base. Ask things like
     "do you take my insurance", "how much is a cleaning", "what are your hours",
-    "do you see kids". This demo runs fully offline with keyword matching; in
-    production it can also use the client's own OpenAI-compatible key for
-    questions outside the FAQ set.</div>
+    "do you see kids" — or switch to French with the FR button in the chat header
+    (the widget answers in either language, which is the point of the product).
+    This demo runs fully offline with keyword matching; in production it can also
+    use the client's own OpenAI-compatible key for questions outside the FAQ set.</div>
 </div>
 
-<!-- ===== ONE-TASK CHAT WIDGET v1.0 — single file, no dependencies ===== -->
+<!-- ===== ONE-TASK CHAT WIDGET v2.0 — single file, no dependencies, bilingual ===== -->
 <button id="otc-launcher">Ask a question</button>
 <div id="otc-panel">
-  <div id="otc-head">OneTask Assistant<small>Typically replies instantly</small></div>
+  <div id="otc-head"><b>OneTask Assistant</b><small>Typically replies instantly</small>
+    <div id="otc-langs"><button id="otc-en" class="on" type="button">EN</button><button id="otc-fr" type="button">FR</button></div>
+  </div>
   <div id="otc-log"></div>
   <div class="qrow" id="otc-quick"></div>
   <div id="otc-lead">
-    <b>Leave your details and we'll get back to you</b>
+    <b id="otc-lead-title">Leave your details and we'll get back to you</b>
     <input id="otc-name" placeholder="Your name">
     <input id="otc-contact" placeholder="Email or phone">
     <button id="otc-lead-send">Send</button>
@@ -92,71 +110,139 @@ h1{font-family:"Iowan Old Style",Georgia,serif;font-size:2rem;font-weight:640;ma
 const OTC_CONFIG = {
   brand: "OneTask Assistant",
   greeting: "Hi! I can answer questions about hours, insurance, pricing, and appointments. What can I help with?",
+  greeting_fr: "Bonjour ! Je réponds aux questions sur les heures, les assurances, les tarifs et les rendez-vous. Comment puis-je aider ?",
   contactEmail: "kingomnisgod@gmail.com",      // ← CHANGE THIS to the inbox where requests should go
   // SECURITY: this widget never calls external APIs and contains no keys.
   // Anything a browser can read, anyone can steal — so the shipped product
   // ships with zero secrets. (An AI-backend mode can be added later behind
   // a server-side proxy, never with a key in page code.)
   faq: [
-    {q: "What are your opening hours?", a: "We're open Monday to Thursday 8am–5pm and Friday 8am–1pm. We're closed weekends."},
-    {q: "Do you accept my insurance?", a: "We accept most major PPO plans, including Delta Dental, Cigna, Aetna and MetLife. Bring your insurance card to your first visit and we'll verify coverage for you."},
-    {q: "How much is a cleaning and checkup?", a: "A standard cleaning, exam and x-rays is $120 without insurance. With most PPO plans your out-of-pocket is typically $0–$50. Call us for an exact quote."},
-    {q: "Do you see children?", a: "Yes! We treat patients from age 3 and up, and we have family appointment blocks so everyone can be seen on the same day."},
-    {q: "Do you do emergency visits?", a: "Yes — we keep same-day emergency slots. Call us first thing in the morning and we'll fit you in."},
-    {q: "Where are you located and is there parking?", a: "We're at 221 West 6th Street with free patient parking behind the building."},
-    {q: "How do I book an appointment?", a: "Call us at (512) 555-0123, or leave your details right here in the chat and we'll call you back."},
-    {q: "Do you offer payment plans?", a: "Yes, we offer 0% in-house payment plans for treatment over $300, and we accept CareCredit."},
-    {q: "Do you do cosmetic work like veneers or whitening?", a: "We do both! In-office whitening starts at $299, and veneer consultations are free. Ask for a cosmetic consult when booking."},
-    {q: "What should I do if I have a toothache right now?", a: "Rinse with warm salt water and take over-the-counter pain relief as directed. If pain persists more than a day, call us — we keep same-day emergency slots."}
+    { q: "What are your opening hours?", q_fr: "Quelles sont vos heures d'ouverture ?",
+      a: "We're open Monday to Thursday 8am–5pm and Friday 8am–1pm. We're closed weekends.",
+      a_fr: "Nous sommes ouverts du lundi au jeudi de 8h à 17h et le vendredi de 8h à 13h. Fermé la fin de semaine." },
+    { q: "Do you accept my insurance?", q_fr: "Acceptez-vous mon assurance ?",
+      a: "We accept most major PPO plans, including Delta Dental, Cigna, Aetna and MetLife. Bring your insurance card to your first visit and we'll verify coverage for you.",
+      a_fr: "Nous acceptons la plupart des régimes PPO, dont Delta Dental, Cigna, Aetna et MetLife. Apportez votre carte d'assurance à votre premier rendez-vous et nous vérifierons votre couverture." },
+    { q: "How much is a cleaning and checkup?", q_fr: "Combien coûte un nettoyage et un examen ?",
+      a: "A standard cleaning, exam and x-rays is $120 without insurance. With most PPO plans your out-of-pocket is typically $0–$50. Call us for an exact quote.",
+      a_fr: "Un nettoyage, un examen et des radiographies coûtent 120 $ sans assurance. Avec la plupart des régimes PPO, votre part est habituellement de 0 à 50 $. Appelez-nous pour un prix exact." },
+    { q: "Do you see children?", q_fr: "Consultez-vous les enfants ?",
+      a: "Yes! We treat patients from age 3 and up, and we have family appointment blocks so everyone can be seen on the same day.",
+      a_fr: "Oui ! Nous recevons les patients dès 3 ans, et nous avons des blocs de rendez-vous familiaux pour que toute la famille soit vue le même jour." },
+    { q: "Do you do emergency visits?", q_fr: "Faites-vous des visites d'urgence ?",
+      a: "Yes — we keep same-day emergency slots. Call us first thing in the morning and we'll fit you in.",
+      a_fr: "Oui — nous gardons des places d'urgence le jour même. Appelez-nous tôt le matin et nous vous trouverons une place." },
+    { q: "Where are you located and is there parking?", q_fr: "Où êtes-vous situés et y a-t-il un stationnement ?",
+      a: "We're at 221 West 6th Street with free patient parking behind the building.",
+      a_fr: "Nous sommes au 221, rue West 6th, avec un stationnement gratuit pour les patients derrière l'immeuble." },
+    { q: "How do I book an appointment?", q_fr: "Comment prendre rendez-vous ?",
+      a: "Leave your details right here in the chat and we'll get back to you — or call us during opening hours.",
+      a_fr: "Laissez vos coordonnées ici dans le clavardage et nous vous rappellerons — ou appelez-nous pendant les heures d'ouverture." },
+    { q: "Do you offer payment plans?", q_fr: "Offrez-vous des plans de paiement ?",
+      a: "Yes, we offer 0% in-house payment plans for treatment over $300.",
+      a_fr: "Oui, nous offrons des plans de paiement internes sans intérêt pour les traitements de plus de 300 $." },
+    { q: "Do you do cosmetic work like veneers or whitening?", q_fr: "Faites-vous de la dentisterie esthétique, comme le blanchiment ?",
+      a: "We do both! In-office whitening starts at $299, and veneer consultations are free.",
+      a_fr: "Oui ! Le blanchiment en cabinet commence à 299 $, et les consultations esthétiques sont gratuites." },
+    { q: "What should I do if I have a toothache right now?", q_fr: "Que faire si j'ai mal à une dent maintenant ?",
+      a: "Rinse with warm salt water and take over-the-counter pain relief as directed. If pain persists more than a day, call us — we keep same-day emergency slots.",
+      a_fr: "Rincez à l'eau salée tiède et prenez un antidouleur en vente libre selon la posologie. Si la douleur persiste plus d'une journée, appelez-nous — nous gardons des places d'urgence le jour même." }
   ]
 };
 /* ============ END CONFIG — no need to edit below ============ */
 (function(){
   const $ = id => document.getElementById(id);
   const log = $("otc-log");
-  const STOP = new Set("a an the is are do does did i you my your we our it of to for in on at with and or what how much when where can could should".split(" "));
+  let lang = "en";
+  const STOP = new Set(("a an the is are do does did i you my your we our it of to for in on at with and or what how much when where can could should " +
+    "est sont je tu il elle nous vous ils elles de du des la le les pour avec sur dans et ou quoi comment quand où combien").split(" "));
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const FR_MARKERS = new Set("bonjour heures heure combien où quels quelle acceptez consultez rendez urgence dents dent enfants tarif tarifs blanchiment stationnement oui non merci couverture".split(" "));
 
   function addMsg(text, cls){
     const d = document.createElement("div");
     d.className = "msg " + cls;
-    d.textContent = text;
+    if (cls === "typing"){ d.innerHTML = "<span></span><span></span><span></span>"; }
+    else { d.textContent = text; }
     log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function typingThen(text, cls){
+    const t = addMsg(null, "typing bot");
+    setTimeout(() => { t.remove(); addMsg(text, cls); }, 380 + Math.random() * 320);
   }
 
-  // keyword-overlap scoring with synonyms + light stemming
+  // keyword-overlap scoring with synonyms + light stemming, per language
   const SYN = { kid:"child", kids:"child", children:"child", child:"child",
     teeth:"tooth", tooth:"tooth", hrs:"hour", hours:"hour", pricing:"price",
     cost:"price", costs:"price", book:"appointment", booking:"appointment",
     appt:"appointment", appointment:"appointment", whitening:"whitening",
-    veneers:"veneer", emergencies:"emergency", emergencies2:"emergency",
-    urgent:"emergency", pain:"toothache", ache:"toothache", hurt:"toothache" };
+    veneers:"veneer", emergencies:"emergency", urgent:"emergency",
+    pain:"toothache", ache:"toothache", hurt:"toothache",
+    heures:"hour", heure:"hour", prix:"price", tarif:"price", tarifs:"price",
+    urgence:"emergency", dents:"dent", dent:"dent", enfants:"enfant",
+    rdv:"appointment", rendez:"appointment", couverture:"insurance" };
   const stem = w => w.replace(/(ies|es|s)$/, "");
+  function detectLang(input){
+    const words = input.toLowerCase().split(/\W+/);
+    return words.some(w => FR_MARKERS.has(w)) ? "fr" : null;
+  }
   function bestAnswer(input){
-    const raw = input.toLowerCase().replace(/[^a-z0-9\s]/g,"").split(/\s+/)
+    const useLang = detectLang(input) || lang;
+    const raw = input.toLowerCase().replace(/[^a-z0-9à-ÿ\s]/g,"").split(/\s+/)
       .filter(w => w && !STOP.has(w));
-    const words = raw.flatMap(w => [w, stem(w), SYN[w] || "", SYN[stem(w)] || ""])
-      .filter(Boolean);
+    const words = raw.flatMap(w => [w, stem(w), SYN[w] || "", SYN[stem(w)] || ""]).filter(Boolean);
     let best = null, bestScore = 0;
     for (const item of OTC_CONFIG.faq){
-      const target = (item.q + " " + item.a).toLowerCase();
+      const q = useLang === "fr" ? (item.q_fr || item.q) : item.q;
+      const a = useLang === "fr" ? (item.a_fr || item.a) : item.a;
+      const target = (q + " " + a).toLowerCase();
       let score = 0;
       const seen = new Set();
       for (const w of words){
         if (seen.has(w)) continue;          // don't double-count variants
         if (target.includes(w)){ seen.add(w); score += w.length > 4 ? 2 : 1; }
       }
-      if (score > bestScore){ bestScore = score; best = item; }
+      if (score > bestScore){ bestScore = score; best = { a, q }; }
     }
     return bestScore >= 2 ? best.a : null;
   }
 
-  async function handle(input){
+  function greet(){
+    log.innerHTML = "";
+    addMsg(lang === "fr" ? OTC_CONFIG.greeting_fr : OTC_CONFIG.greeting, "bot");
+  }
+  function buildQuick(){
+    const row = $("otc-quick");
+    row.innerHTML = "";
+    OTC_CONFIG.faq.slice(0, 4).forEach(f => {
+      const label = (lang === "fr" ? (f.q_fr || f.q) : f.q);
+      const b = document.createElement("button");
+      b.className = "qbtn";
+      b.textContent = label.length > 36 ? label.slice(0, 34) + "…" : label;
+      b.onclick = () => handle(label);
+      row.appendChild(b);
+    });
+  }
+  function setLang(l){
+    lang = l;
+    $("otc-en").classList.toggle("on", l === "en");
+    $("otc-fr").classList.toggle("on", l === "fr");
+    $("otc-lead-title").textContent = l === "fr"
+      ? "Laissez vos coordonnées et on vous répondra" : "Leave your details and we'll get back to you";
+    buildQuick(); greet();
+  }
+  $("otc-en").onclick = () => setLang("en");
+  $("otc-fr").onclick = () => setLang("fr");
+
+  function handle(input){
     addMsg(input, "user");
-    const local = bestAnswer(input);
-    if (local){ addMsg(local, "bot"); return; }
-    addMsg("I'm not sure about that one — leave your details below and we'll get back to you, or email " + OTC_CONFIG.contactEmail + ".", "bot");
-    $("otc-lead").style.display = "block";
+    const answer = bestAnswer(input);
+    if (answer){ typingThen(answer, "bot"); return; }
+    typingThen(lang === "fr"
+      ? "Je ne suis pas certain de celui-là — laissez vos coordonnées ci-dessous et on vous répondra, ou écrivez à " + OTC_CONFIG.contactEmail + "."
+      : "I'm not sure about that one — leave your details below and we'll get back to you, or email " + OTC_CONFIG.contactEmail + ".", "bot");
+    setTimeout(() => { $("otc-lead").style.display = "block"; }, 500);
   }
 
   $("otc-form").addEventListener("submit", e => {
@@ -169,27 +255,26 @@ const OTC_CONFIG = {
 
   $("otc-lead-send").addEventListener("click", () => {
     const name = $("otc-name").value.trim(), contact = $("otc-contact").value.trim();
-    if (!name || !contact){ alert("Please add both your name and a way to reach you."); return; }
+    if (!name || !contact){
+      addMsg(lang === "fr" ? "Ajoutez votre nom et un moyen de vous joindre, s'il vous plaît."
+                           : "Please add both your name and a way to reach you.", "bot");
+      return;
+    }
     // lead capture with zero dependencies: open the client's mail client pre-filled.
     // (API/webhook capture is available in the Standard tier via the client's own form endpoint.)
-    const body = encodeURIComponent(`New lead from the website chatbot:\n\nName: ${name}\nContact: ${contact}\n\nPlease follow up.`);
-    location.href = `mailto:${OTC_CONFIG.contactEmail}?subject=${encodeURIComponent("New website lead — " + name)}&body=${body}`;
-    $("otc-lead").innerHTML = "<b style='color:#0f6b4c'>Thanks " + esc(name).split(" ")[0] + " — we'll be in touch shortly!</b>";
-  });
-
-  // quick-reply chips from the 4 highest-value FAQ questions
-  const quick = $("otc-quick");
-  OTC_CONFIG.faq.slice(0, 4).forEach(f => {
-    const b = document.createElement("button");
-    b.className = "qbtn"; b.textContent = f.q;
-    b.onclick = () => handle(f.q);
-    quick.appendChild(b);
+    const body = encodeURIComponent((lang === "fr"
+      ? `Nouvelle demande depuis le clavardage du site :\n\nNom : ${name}\nContact : ${contact}\n\nMerci de faire le suivi.`
+      : `New lead from the website chatbot:\n\nName: ${name}\nContact: ${contact}\n\nPlease follow up.`));
+    location.href = `mailto:${OTC_CONFIG.contactEmail}?subject=${encodeURIComponent((lang === "fr" ? "Nouvelle demande — " : "New website lead — ") + name)}&body=${body}`;
+    $("otc-lead").innerHTML = "<b style='color:#0f6b4c'>" + (lang === "fr"
+      ? "Merci " + esc(name).split(" ")[0] + " — on vous contacte bientôt !"
+      : "Thanks " + esc(name).split(" ")[0] + " — we'll be in touch shortly!") + "</b>";
   });
 
   $("otc-launcher").addEventListener("click", () => {
     const p = $("otc-panel");
     const open = p.classList.toggle("open");
-    if (open && !log.children.length) addMsg(OTC_CONFIG.greeting, "bot");
+    if (open && !log.children.length) greet();
   });
 })();
 </script>

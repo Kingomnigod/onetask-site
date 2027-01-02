@@ -5,104 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Services and prices — OneTask Automations</title>
 <meta name="description" content="Transparent fixed prices for small-business automation: a bilingual FAQ assistant at $120 CAD, a 5-workflow automation pack at $19, and a scored lead research list at $30.">
+<meta name="theme-color" content="#0f6b4c">
 <meta property="og:title" content="Services and prices — OneTask Automations">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kingomnigod.github.io/onetask-site/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{--ink:#1c1917;--paper:#faf9f7;--card:#fff;--muted:#6b6560;--line:#e7e4df;--accent:#0f6b4c;--accent-ink:#0d5a3f;--warn:#b45309}
+:root{
+  --ink:#181512;--paper:#faf9f7;--card:#fff;--muted:#6f6862;--line:#e8e4de;
+  --accent:#0f6b4c;--accent-ink:#0d5a3f;--accent-soft:#eef6f1;--amber:#b45309;
+  --shadow:0 1px 2px rgba(24,21,18,.05),0 8px 28px rgba(24,21,18,.07);
+  --shadow-lift:0 2px 4px rgba(24,21,18,.06),0 16px 44px rgba(24,21,18,.12);
+  --radius:14px;--sans:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#f0ece7;--paper:#141210;--card:#1c1917;--muted:#a39c93;--line:#2e2a25;
+    --accent:#2fd39a;--accent-ink:#23b785;--accent-soft:#16281f;--amber:#f0b45c;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.5);
+    --shadow-lift:0 2px 6px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.6)}
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
-.sans{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);padding:20px 0;position:sticky;top:0;background:var(--paper);z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.logo{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink)}
-.logo span{color:var(--accent)}
-nav a{font-size:.85rem;color:var(--muted);text-decoration:none;margin-left:18px}
-nav a:hover{color:var(--ink)}
-.hero{padding:60px 0 44px}
-.kicker{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:600;font-family:ui-sans-serif,system-ui,sans-serif}
-h1{font-size:clamp(1.95rem,4.6vw,2.65rem);line-height:1.08;margin:12px 0 16px;font-weight:640;letter-spacing:-.01em}
-h2{font-size:1.5rem;font-weight:640;margin-bottom:10px}
-h3{font-size:1.08rem;font-weight:640}
-.lede{color:var(--muted);max-width:56ch;font-size:1.08rem}
-.sub{color:var(--muted);font-size:.95rem;margin-bottom:18px;max-width:62ch}
-section{padding:46px 0;border-top:1px solid var(--line)}
-p+p{margin-top:12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;font-family:ui-sans-serif,system-ui,sans-serif}
-.btn:hover{background:var(--accent-ink)}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--card);border-color:var(--ink)}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16.5px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:13px;padding-bottom:13px}
+.logo{font-weight:800;font-size:1.02rem;text-decoration:none;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.logo svg{width:26px;height:26px;border-radius:7px}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a{font-size:.86rem;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:999px;transition:background .15s,color .15s}
+nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+nav a.cta{color:#fff;background:var(--accent);font-weight:600}
+nav a.cta:hover{background:var(--accent-ink)}
+/* hero */
+.hero{padding:80px 0 52px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;
+  display:inline-flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(2.1rem,5.2vw,3.3rem);line-height:1.06;margin:16px 0 18px;font-weight:800;letter-spacing:-.03em;max-width:18ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);max-width:56ch;font-size:1.12rem;font-family:var(--serif)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;
+  font-weight:650;font-size:.95rem;transition:transform .15s,background .15s,box-shadow .15s;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn:hover{background:var(--accent-ink);transform:translateY(-1px);box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn-ghost:hover{background:var(--card);border-color:var(--ink);box-shadow:none}
+/* animated example chat */
+.example{margin-top:42px;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.example .ex-head{background:var(--accent);color:#fff;padding:11px 16px;font-size:.82rem;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center}
+.example .ex-head small{opacity:.8;font-weight:400}
+.ex-body{padding:16px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.ex-msg{padding:10px 13px;border-radius:13px;font-size:.88rem;max-width:85%;opacity:0;transform:translateY(6px);
+  transition:opacity .3s,transform .3s}
+.ex-msg.show{opacity:1;transform:none}
+.ex-msg.cust{background:color-mix(in srgb,var(--ink) 8%,transparent);align-self:flex-end;border-bottom-right-radius:4px}
+.ex-msg.bot{background:var(--accent-soft);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.ex-tag{font-size:.74rem;color:var(--muted);text-align:center;padding:0 16px 12px}
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:750;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:1.06rem;font-weight:650}
+.sub{color:var(--muted);font-size:.98rem;margin-bottom:26px;max-width:62ch}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+/* offers */
+.offer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:8px}
+.offer:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.offer .price{font-size:1.35rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.offer .price small{font-size:.78rem;color:var(--muted);font-weight:500}
+.offer p{color:var(--muted);font-size:.92rem}
+.offer .fine{font-size:.8rem;color:var(--muted)}
+.offer .tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+/* task chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-size:.9rem;
+  color:var(--ink);text-decoration:none;transition:all .15s;box-shadow:var(--shadow)}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+/* calculator */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+  max-width:640px}
+.calc label{font-size:.9rem;color:var(--muted)}
+.calc input[type=range]{width:100%;margin:14px 0;accent-color:var(--accent)}
+.calc .big{font-size:2.3rem;font-weight:800;color:var(--accent);letter-spacing:-.02em;margin-top:6px}
+.calc .fineprint{font-size:.78rem;color:var(--muted);margin-top:10px}
+/* steps */
+ol.steps{counter-reset:step;list-style:none;display:grid;gap:14px}
+@media(min-width:720px){ol.steps{grid-template-columns:repeat(4,1fr)}}
+ol.steps li{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;box-shadow:var(--shadow)}
+ol.steps li::before{content:"0" counter(step);font-family:ui-monospace,Menlo,monospace;font-size:.8rem;
+  color:var(--accent);font-weight:700;display:block;margin-bottom:8px}
+ol.steps b{display:block;font-size:.95rem;margin-bottom:4px}
+ol.steps span{color:var(--muted);font-size:.85rem}
+/* tables */
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.88rem}
-th{font-family:ui-sans-serif,system-ui,sans-serif;text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#f4f2ee}
-td{padding:9px 12px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;font-size:.88rem;box-shadow:var(--shadow)}
+th{font-family:var(--sans);text-align:left;font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+  padding:11px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:none}
-.s5{color:var(--accent);font-weight:700}
-.s2{color:var(--warn);font-weight:700}
-.offer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 24px 20px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:start}
-.offer h3{grid-column:1}
-.price{font-size:1.05rem;font-weight:700;color:var(--accent);white-space:nowrap;font-family:ui-sans-serif,system-ui,sans-serif}
-.offer p{color:var(--muted);font-size:.95rem;grid-column:1/-1;margin-top:6px}
-.offer ul{grid-column:1/-1;margin:10px 0 0;padding-left:20px;font-size:.92rem}
-.offer li{margin:4px 0}
-.note{background:#eef6f1;border:1px solid #cfe5d8;color:#0d5a3f;border-radius:8px;padding:13px 16px;font-size:.88rem;margin-top:14px;font-family:ui-sans-serif,system-ui,sans-serif}
-.plain{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:14px 18px;font-size:.9rem;margin-top:14px}
-blockquote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;font-size:.94rem;margin:12px 0}
-code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:#f1efeb;padding:1px 5px;border-radius:4px}
-ul.tight{margin:10px 0 0;padding-left:20px;font-size:.94rem}
+.s5{color:var(--accent);font-weight:700}.s2{color:var(--amber);font-weight:700}
+/* notes & quotes */
+.note{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));color:var(--ink);
+  border-radius:12px;padding:14px 18px;font-size:.88rem;margin-top:16px}
+blockquote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;
+  padding:16px 20px;font-size:.94rem;margin:12px 0;box-shadow:var(--shadow)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.84em;background:color-mix(in srgb,var(--ink) 7%,transparent);
+  padding:1px 6px;border-radius:6px}
+ul.tight{margin:10px 0 0;padding-left:20px;font-size:.92rem}
 ul.tight li{margin:5px 0}
-footer{padding:34px 0 54px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* faq accordion */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:15px 18px;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";color:var(--accent);font-weight:700;font-size:1.1rem}
+details[open] summary::after{content:"–"}
+details .a{padding:0 18px 16px;color:var(--muted);font-size:.9rem}
+/* before/after */
+.ba{display:grid;gap:14px}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr}}
+.ba .col{border-radius:var(--radius);padding:20px;border:1px solid var(--line)}
+.ba .now{background:color-mix(in srgb,var(--amber) 7%,var(--card))}
+.ba .after{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ba h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.ba .now h4{color:var(--amber)}.ba .after h4{color:var(--accent)}
+.ba li{margin:6px 0;font-size:.9rem}
+/* footer */
+footer{padding:40px 0 60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer a{color:var(--accent)}
+/* reveal animation: content is VISIBLE by default; JS only hides it once an
+   observer is confirmed armed, and a safety net reveals everything anyway. */
+.rv{opacity:1}
+.rv.hide{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+.ex-msg{opacity:1}
+.ex-msg.hide{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.ex-msg.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.rv.hide{opacity:1;transform:none;transition:none}
+  .ex-msg,.ex-msg.hide{opacity:1;transform:none;transition:none}
+  .btn,.offer,.chip{transition:none}html{scroll-behavior:auto}}
 @media(max-width:560px){
-  .offer{grid-template-columns:1fr}.price{order:-1}
-  header .wrap{flex-wrap:wrap;gap:6px}
-  nav a{margin-left:14px;font-size:.8rem}
-  h1{font-size:1.85rem}
+  h1{font-size:1.95rem}
   table{min-width:420px}
-  blockquote{padding:14px 16px}
-  code{overflow-wrap:anywhere}
+  .hero{padding:56px 0 40px}
+  section{padding:48px 0}
 }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="index.html">One<span>Task</span> Automations</a>
-  <nav class="sans"><a href="services.html">Services &amp; prices</a><a href="portfolio.html">Work samples</a><a href="purchase.html">Buy</a><a href="index.html#contact">Contact</a></nav>
+  <a class="logo" href="index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12b981"/><stop offset="1" stop-color="#0f6b4c"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><path d="M18 22h28M18 32h20M18 42h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="42" r="9" fill="#fff"/><path d="M46 38v4l3 3" stroke="#0f6b4c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>One<b>Task</b>&nbsp;Automations</a>
+  <nav><a href="services.html">Services &amp; prices</a><a href="portfolio.html">Work samples</a><a href="purchase.html" class="cta">Buy the $19 pack</a></nav>
 </div></header>
 <main class="wrap">
 
-<div class="hero">
-  <div class="kicker sans">Services &amp; prices</div>
-  <h1>Everything is priced before you order.</h1>
+<div class="hero" style="padding-bottom:36px">
+  <div class="kicker">Services &amp; prices</div>
+  <h1>Everything is priced <em>before</em> you order.</h1>
   <p class="lede">No hourly billing, no scope games. If it needs something outside the list, I tell you
   before we start and you decide.</p>
 </div>
 
 <section style="border-top:none">
-  <div class="offer">
-    <h3>Bilingual FAQ assistant + request form + auto-ack</h3><div class="price">$120 CAD <span style="font-weight:400;color:var(--muted);font-size:.82rem">one-time</span></div>
-    <p>installed on your site, 5 business days</p>
+  <div class="grid two">
+  <div class="offer rv" id="offer-assistant">
+    <span class="tag">installed on your site, 5 business days</span>
+    <h3>Bilingual FAQ assistant + request form + auto-ack</h3>
+    <div class="price">$120 CAD <small>one-time</small></div>
+    <p>A page-embedded assistant that answers your customers in French and English, day or night, and hands you every request in a form — you stay in control, it never books anything without you.</p>
+    <p class="fine">Written for your business from your own hours, prices and questions; your colours, your page; requests land where you already look; automatic acknowledgement in the customer's language; one revision included.</p>
+    
   </div>
-  <div class="offer">
-    <h3>Automation Pack — 5 n8n workflows</h3><div class="price">$19 CAD <span style="font-weight:400;color:var(--muted);font-size:.82rem">one-time</span></div>
-    <p>digital download</p>
+<div class="offer rv" id="offer-pack">
+    <span class="tag">digital download</span>
+    <h3>Automation Pack — 5 n8n workflows</h3>
+    <div class="price">$19 CAD <small>one-time</small></div>
+    <p>Five importable workflows (form→spreadsheet→alert, review requests, invoice chasing, missed-call text-back, AI first reply) plus a plain-English playbook. You keep the files.</p>
+    <p class="fine">Works on the free n8n tier; you need a Google account, and for two of the five a Twilio number and an API key you control.</p>
+    
   </div>
-  <div class="offer">
-    <h3>Lead research list — 25 to 100 scored rows</h3><div class="price">$30 CAD <span style="font-weight:400;color:var(--muted);font-size:.82rem">one-time</span></div>
-    <p>CSV + gap report</p>
+<div class="offer rv" id="offer-leads">
+    <span class="tag">CSV + gap report</span>
+    <h3>Lead research list — 25 to 100 scored rows</h3>
+    <div class="price">$30 CAD <small>one-time</small></div>
+    <p>Researched from each business's own website: name, address, phone, published email, site, opening hours, and a reachability score, plus the gaps worth knowing.</p>
+    <p class="fine">Every row names the page its details came from, so you can check any of it.</p>
+    
   </div>
-  <div class="offer">
-    <h3>Care plan — hosting, edits, monitoring</h3><div class="price">$29 CAD <span style="font-weight:400;color:var(--muted);font-size:.82rem">per month</span></div>
-    <p>optional, cancel any time</p>
+<div class="offer rv" id="offer-care">
+    <span class="tag">optional, cancel any time</span>
+    <h3>Care plan — hosting, edits, monitoring</h3>
+    <div class="price">$29 CAD <small>per month</small></div>
+    <p>For buyers who want the assistant hosted and watched. Nothing depends on it after setup — you keep every file and account either way.</p>
+    <p class="fine">Convenience, not a lock-in.</p>
+    
+  </div>
   </div>
 </section>
 
 <section>
   <h2>What is <em>not</em> included</h2>
-  <ul class="tight">
+  <ul class="tight rv">
     <li>Hosting of the assistant beyond the optional care plan — it runs on your site, or you use the care plan</li>
     <li>Third-party subscriptions (n8n, Twilio, an API provider, a CRM). Those bills stay yours and are never added to my price.</li>
     <li>Monthly bookkeeping or staffing — I build the tool that removes the work, I don't do the work</li>
@@ -113,9 +228,23 @@ footer a{color:var(--accent)}
 </section>
 
 <section>
-  <h2>Buying</h2>
-  <p>Open the <a href="purchase.html">Buy</a> page — the digital pack is delivered by email after payment,
-  and the assistant is a fixed-scope job we start after a 10-minute call.</p>
+  <h2>Questions people actually ask</h2>
+  <details class="rv"><summary>Do I need to know anything technical?</summary>
+    <div class="a">No. The assistant runs on your page; the workflows are files you import with notes inside.
+    If you can fill in a spreadsheet, you can set this up — and I'm one email away for the first one.</div></details>
+  <details class="rv"><summary>Who owns what, afterwards?</summary>
+    <div class="a">You do — the files, the accounts, the page. There is no rental here: after setup nothing
+    depends on me, and the optional care plan is convenience, not a lock-in.</div></details>
+  <details class="rv"><summary>What if my business is a bit unusual?</summary>
+    <div class="a">The assistant is written for your business from your own hours, prices and questions —
+    that's the work, not a template swap. If a task can't be automated honestly, I'll say so before you pay.</div></details>
+  <details class="rv"><summary>Why are there no testimonials on this site?</summary>
+    <div class="a">Because I don't have any clients yet, and I won't print praise I haven't earned.
+    Every work sample on this site names the file it comes from — you can judge the work itself.</div></details>
+  <details class="rv"><summary>What does a card checkout cost me?</summary>
+    <div class="a">Nothing extra: the marketplace keeps a percentage of each sale and nothing else — no
+    listing fee, no monthly fee. The e-transfer route costs no fee at all. Both are on the
+    <a href="purchase.html">Buy</a> page.</div></details>
 </section>
 
 </main>
@@ -126,5 +255,59 @@ footer a{color:var(--accent)}
   If you receive an email from us, your business contact address is published on your own website;
   reply "no" and you will never be contacted again.</p>
 </div></footer>
+<script>
+(function(){
+  // reveal on scroll. The content is visible by default; we only HIDE it once
+  // an observer is confirmed armed, and a safety net reveals everything if the
+  // observer never reports (headless browsers, odd webviews).
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  var revealAll = function(){ els.forEach(function(e){ e.style.transition = 'none'; e.classList.remove('hide'); e.classList.add('in'); }); };
+  if (!reduce && 'IntersectionObserver' in window){
+    var armed = false;
+    try {
+      var io = new IntersectionObserver(function(entries){
+        armed = true;
+        entries.forEach(function(en){
+          if (en.isIntersecting){ en.target.classList.remove('hide'); en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, {threshold:.05});
+      els.forEach(function(e){ e.classList.add('hide'); io.observe(e); });
+      setTimeout(function(){ if (!armed) revealAll(); }, 1200);
+      window.addEventListener('load', function(){ setTimeout(revealAll, 2500); });
+    } catch (e){ revealAll(); }
+  }
+  // hero example conversation: a labelled example, shown in sequence
+  var script = [].slice.call(document.querySelectorAll('.ex-msg'));
+  if (script.length){
+    if (reduce){
+      script.forEach(function(e){ e.classList.add('show'); });
+    } else {
+      script.forEach(function(e){ e.classList.add('hide'); });
+      var i = 0;
+      var step = function(){
+        script[i].classList.remove('hide'); script[i].classList.add('show');
+        i++;
+        if (i < script.length) setTimeout(step, i === 1 ? 700 : 950);
+      };
+      setTimeout(step, 600);
+      setTimeout(function(){ script.forEach(function(e){ e.classList.remove('hide'); e.classList.add('show'); }); }, 5000);
+    }
+  }
+  // honest time calculator: arithmetic, not a promise
+  var slider = document.getElementById('mins');
+  if (slider){
+    var upd = function(){
+      var m = +slider.value;
+      var hoursYear = Math.round(m * 6 * 52 / 60);
+      var weeks = m ? Math.max(1, Math.round(hoursYear / 35)) : 0;
+      document.getElementById('calc-hours').textContent = hoursYear + (hoursYear === 1 ? ' hour' : ' hours');
+      document.getElementById('calc-weeks').textContent = weeks ? (weeks + (weeks === 1 ? ' work week' : ' work weeks')) : 'under an hour';
+      document.getElementById('calc-mins-label').textContent = m + ' min' + (m === 1 ? '' : 's') + ' a day';
+    };
+    slider.addEventListener('input', upd); upd();
+  }
+})();
+</script>
 </body>
 </html>
